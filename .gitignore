@@ -22,3 +22,6 @@ venv/
 
 # Playwright browser cache
 ms-playwright/
+
+# Large experiment recordings (submit separately)
+01/lab1/Lab1_实验过程录屏.mp4
