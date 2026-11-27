@@ -35,6 +35,8 @@
 | 09ed301 | init: 建立实验仓库 | 仓库初始化 |
 | 6294fd5 | docs(lab1): add evidence record | 实验一证据档案建立 |
 | c9112fb | docs(lab1): correct evidence commit history | 修正证据记录 |
+| 6f2aede | docs(lab1): record experiment video evidence | 补充实验录屏证据 |
+| 8c75134 | docs(lab1): record video evidence | 更新录屏证据及 Git 忽略规则 |
 
 
 
