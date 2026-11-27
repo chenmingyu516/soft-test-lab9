@@ -1,0 +1,10 @@
+============================= test session starts =============================
+platform win32 -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\schoolwork\»Ìº˛≤‚ ‘\experiment\01\lab1
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 5 items
+
+tests\test_ai_round3.py .....                                            [100%]
+
+============================== 5 passed in 0.04s ==============================

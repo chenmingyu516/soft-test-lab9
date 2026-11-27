@@ -1,0 +1,10 @@
+【实验八 UI 自动化与臆想率（选修）】
+
+lab8：F12 采集事实表，写 6 条 UI 用例，用 check_selectors.py 算臆想率。
+
+交：facts_ui.md + tests/test_ui.py + report.md + run.log。
+
+本次作业按 4 档 rubric 评分：
+评分要点：①事实表 10 行以上且属性真实；②断言用 data-state 而非文案；③臆想率 ≤20%（>20% 退回重写）；④能解释臆想选择器为何是 AI 写 UI 的主要失效模式。
+
+提交方式：附件上传（report.md + run.log 两个主文件，最多 5 个附件，单文件 ≤8MB）。截止后只允许补交一次，并记为迟交。

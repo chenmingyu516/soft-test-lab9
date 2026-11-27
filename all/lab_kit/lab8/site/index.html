@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>Lab8 登录与列表</title></head>
+<body>
+  <h1>设备管理</h1>
+  <form id="login-form">
+    <input id="username" name="username" placeholder="用户名" />
+    <input id="password" name="password" type="password" placeholder="密码" />
+    <button id="login-btn" type="submit">登录</button>
+  </form>
+  <p id="login-msg" role="status"></p>
+  <ul id="device-list"></ul>
+  <button id="refresh-btn">刷新列表</button>
+  <script>
+    const devices = [{id: 1, name: "路由器"}, {id: 2, name: "交换机"}];
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("username").value.trim();
+      const p = document.getElementById("password").value;
+      const msg = document.getElementById("login-msg");
+      if (u.length < 3) { msg.textContent = "用户名至少 3 位"; msg.dataset.state = "error"; return; }
+      if (p.length < 6) { msg.textContent = "密码至少 6 位"; msg.dataset.state = "error"; return; }
+      msg.textContent = "登录成功：" + u; msg.dataset.state = "ok";
+    });
+    // 稳定性练习开关：?slow=1 时列表先清空、随机延迟 50–300ms 再填充，
+    // 用来人为制造一次可复现的 flaky（不等待就断言会间歇性读到 0 条）。
+    const SLOW = new URLSearchParams(location.search).get("slow") === "1";
+    function render() {
+      const ul = document.getElementById("device-list");
+      ul.innerHTML = "";
+      devices.forEach((d) => {
+        const li = document.createElement("li");
+        li.textContent = d.name;
+        li.dataset.deviceId = d.id;
+        li.className = "device-item";
+        ul.appendChild(li);
+      });
+    }
+    function refresh() {
+      if (!SLOW) { render(); return; }
+      document.getElementById("device-list").innerHTML = "";
+      setTimeout(render, 50 + Math.random() * 250);
+    }
+    document.getElementById("refresh-btn").addEventListener("click", refresh);
+    if (SLOW) { setTimeout(render, 50 + Math.random() * 250); } else { render(); }
+  </script>
+</body>
+</html>

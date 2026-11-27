@@ -1,0 +1,24 @@
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Temporary backups
+*.bak
+
+# Original experiment packages
+*.zip
+
+# Playwright browser cache
+ms-playwright/
