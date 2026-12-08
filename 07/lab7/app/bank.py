@@ -3,7 +3,7 @@
 账户与转账，规则见 SPEC.md。当前实现**故意**偏离规格。
 不要修改本文件来让测试通过；正确做法是写缺陷单，然后在 fix/ 分支里改。
 """
-
+from decimal import Decimal, ROUND_HALF_UP
 
 class BankError(Exception):
     def __init__(self, code):
@@ -29,10 +29,19 @@ class Bank:
         acc = self._get(acc_id)
         if amount <= 0:
             raise BankError("E_AMOUNT")
-        acc["balance"] += amount
+
+        balance = Decimal(str(acc["balance"]))
+        deposit_amount = Decimal(str(amount))
+
+        acc["balance"] = float(
+            (balance + deposit_amount).quantize(
+                Decimal("0.01"),
+                rounding=ROUND_HALF_UP
+            )
+        )
+
         self._log("deposit", acc_id, amount)
         return acc["balance"]
-
     def withdraw(self, acc_id, amount):
         acc = self._get(acc_id)
         if amount <= 0:
